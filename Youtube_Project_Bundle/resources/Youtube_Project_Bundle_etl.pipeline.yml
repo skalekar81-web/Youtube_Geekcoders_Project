@@ -1,0 +1,28 @@
+resources:
+  pipelines:
+    Youtube_Project_Bundle_etl:
+      name: greek_etl_pipeline
+      configuration:
+        catalog_name: ${var.catalog}
+      libraries:
+        - glob:
+            include: ../src/DLT_or_ETL_Pipelines/greek_etl_pipeline/transformations/**
+      schema: silver
+      continuous: false
+      photon: true
+      channel: CURRENT
+      catalog: ${var.catalog}
+      serverless: true
+      root_path: ../src/DLT_or_ETL_Pipelines/greek_etl_pipeline
+      parent_path: /Workspace/Users/skalekar81@gmail.com/Youtube_Geekcoders_Project/Youtube_Geekcoders_Project/Youtube_Project_Bundle/src/DLT_or_ETL_Pipelines
+      testing:
+        sources:
+          - glob:
+              include: ../src/DLT_or_ETL_Pipelines/New Pipeline 2026-12-14 13:10/tests/**
+
+
+
+
+
+
+

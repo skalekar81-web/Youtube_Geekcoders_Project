@@ -1,0 +1,32 @@
+resources:
+  jobs:
+    Job_Geek:
+      name: Job_Geek
+      tasks:
+        - task_key: Ingestion_Rest_API
+          notebook_task:
+            notebook_path: ../src/notebooks/Ingestion_to_bronze.ipynb
+            base_parameters:
+              catalog_name: ${var.catalog}
+            source: WORKSPACE
+        - task_key: Geek_ETL_Pipeline_Silver
+          depends_on:
+            - task_key: Ingestion_Rest_API
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.Youtube_Project_Bundle_etl.id}
+        - task_key: Earthquake_dashboard
+          depends_on:
+            - task_key: Geek_ETL_Pipeline_Silver
+          dashboard_task:
+            subscription:
+              attachment:
+                page_attachment: {}
+            dashboard_id: ${resources.dashboards.earthquake_monitor.id}
+            warehouse_id: ${var.warehouse_id}
+      queue:
+        enabled: true
+      parameters:
+        - name: catalog_task
+          default: ${var.catalog}
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/skalekar81@gmail.com
