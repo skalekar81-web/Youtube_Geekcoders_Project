@@ -1,0 +1,47 @@
+# This is a Declarative Automation Bundle definition for Youtube_Project_Bundle.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: Youtube_Project_Bundle
+  uuid: 1aaa757e-5975-4672-ad0b-e107c70af4f3
+
+include:
+  - resources/*.yml
+
+# Variable declarations. These variables are assigned in the dev/prod targets below.
+variables:
+  catalog:
+    description: The catalog to use
+  schema:
+    description: The schema to use
+  warehouse_id: 
+    description: This is Serverless Warehouse id
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-81501069-d95d.cloud.databricks.com
+    variables:
+      catalog: youtube_dev
+      schema: dev
+      warehouse_id: 1d7a2c4d7d2fe3ed
+    presets:
+      artifacts_dynamic_version: true
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-81501069-d95d.cloud.databricks.com
+      # We explicitly deploy to /Workspace/Users/skalekar81@gmail.com to make sure we only have a single copy.
+      root_path: /Workspace/Users/skalekar81@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: youtube_prod
+      schema: prod
+      warehouse_id: 1d7a2c4d7d2fe3ed
+    permissions:
+      - user_name: skalekar81@gmail.com
+        level: CAN_MANAGE
